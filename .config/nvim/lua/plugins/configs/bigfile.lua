@@ -1,6 +1,6 @@
 return {
-  -- "LunarVim/bigfile.nvim",
-  dir = "/Users/ushmz/src/github.com/ushmz/bigfile.nvim",
+  "LunarVim/bigfile.nvim",
+  -- dir = "/Users/ushmz/src/github.com/ushmz/bigfile.nvim",
   pin = true,
   commit = "33eb067e3d7029ac77e081cfe7c45361887a311a",
   lazy = false,
