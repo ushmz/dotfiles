@@ -10,12 +10,16 @@ brew 'atuin'                     # Improved shell history for zsh, bash, fish an
 brew 'bat'                       # Clone of cat(1) with syntax highlighting and Git integration
 brew 'bitwarden-cli'             # Secure and free password manager for all of your devices
 brew 'cf-terraforming'           # CLI to facilitate terraforming your existing Cloudflare resources
+brew 'colima'                    # Container runtimes on MacOS with minimal setup
 brew 'coreutils'                 # GNU File, Shell, and Text utilities
 brew 'cowsay'                    # Apjanke's fork of the classic cowsay project
 brew 'daipeihust/tap/im-select'  # Switch your input method through terminal
 brew 'devcontainer'              # Reference implementation for the Development Containers specification
 brew 'diffutils'                 # File comparison utilities
 brew 'direnv'                    # Load/unload environment variables based on $PWD
+brew 'docker'                    # Pack, ship and run any application as a lightweight container
+brew 'docker-buildx'             # Docker CLI plugin for extended build capabilities with BuildKit
+brew 'docker-compose'            # Isolated development environments using Docker
 brew 'eza'                       # Modern, maintained replacement for ls
 brew 'fd'                        # Simple, fast and user-friendly alternative to find
 brew 'figlet'                    # Banner-like program prints strings as ASCII art
@@ -84,7 +88,6 @@ cask 'keycastr'                  # (KeyCastr) Open-source keystroke visualiser
 cask 'kitty'                     # (kitty) GPU-based terminal emulator
 cask 'notion'                    # (Notion) App to write, plan, collaborate, and get organised
 cask 'obs'                       # (OBS) Open-source software for live streaming and screen recording
-cask 'orbstack'                  # (OrbStack) Replacement for Docker Desktop
 cask 'qlmarkdown'                # (sbarex QLMarkdown) Quick Look generator for Markdown files
 cask 'raycast'                   # (Raycast) Control your tools with a few keystrokes
 cask 'rectangle'                 # (Rectangle) Move and resize windows using keyboard shortcuts or snap areas
