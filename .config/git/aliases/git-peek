@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Create a worktree for a branch or PR and print its path
+#   git peek <branch>          : local branch, or origin/<branch>
+#   git peek <number|#n|url>   : GitHub PR (via gh)
+# Worktrees live next to the main worktree as <repo>--<branch>,
+# with characters other than [A-Za-z0-9._-] in the branch replaced by "-".
+# Progress goes to stderr; only the path goes to stdout.
+set -euo pipefail
+
+if [[ $# -ne 1 ]]; then
+	echo "Usage: git peek <branch | PR number | PR URL>" >&2
+	exit 1
+fi
+
+target=$1
+root=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+
+# Print the path of the worktree that has <branch> checked out, if any
+find_worktree() {
+	git worktree list --porcelain | awk -v ref="refs/heads/$1" '
+		/^worktree / { path = substr($0, 10) }
+		$0 == "branch " ref { print path; exit }
+	'
+}
+
+if [[ ${target} =~ ^#?[0-9]+$ || ${target} =~ ^https?:// ]]; then
+	read -r number branch < <(gh pr view "${target#\#}" --json number,headRefName --jq '"\(.number) \(.headRefName)"')
+else
+	number=
+	branch=${target#origin/}
+fi
+dir=$(dirname "${root}")/$(basename "${root}")--${branch//[^A-Za-z0-9._-]/-}
+
+existing=$(find_worktree "${branch}")
+if [[ -n ${existing} ]]; then
+	echo "${existing}"
+	exit 0
+fi
+
+if ! git show-ref --verify --quiet "refs/heads/${branch}"; then
+	if [[ -n ${number} ]]; then
+		# pull/<n>/head also works for fork PRs and PRs whose branch was deleted
+		git fetch origin "pull/${number}/head:refs/heads/${branch}" >&2
+		git fetch origin "${branch}" &>/dev/null && git branch -u "origin/${branch}" "${branch}" >&2 || true
+	else
+		git fetch origin "${branch}" >&2
+		git branch --track "${branch}" "origin/${branch}" >&2
+	fi
+fi
+git worktree add "${dir}" "${branch}" >&2
+
+echo "${dir}"
