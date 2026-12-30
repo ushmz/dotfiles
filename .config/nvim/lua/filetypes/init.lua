@@ -7,6 +7,7 @@ vim.filetype.add({
     Brewfile = "ruby",
     -- Tmuxfile = "tmux",
     ["go.sum"] = "go",
+    octo = "markdown",
   },
   pattern = {
     [".*/vscode/.*%.json"] = "jsonc",
