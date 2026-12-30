@@ -1,7 +1,6 @@
 return {
   "folke/sidekick.nvim",
-  tag = "v2.2.0",
-  cond = false,
+  commit = "53a2d3afa61e5fd2e17b270b5fa72e5493808304",
   event = { "BufEnter" },
   opts = {
     -- add any options here
