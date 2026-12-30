@@ -4,6 +4,8 @@
 [user]
 	name = ushmz
 	email = 44394399+ushmz@users.noreply.github.com
+[include]
+	path = ~/.config/git/work
 [user "ssh://git@githu.com"]
     email = 44394399+ushmz@users.noreply.github.com
 [init]
@@ -61,8 +63,8 @@
 [credential "https://github.com"]
     # reset existing credential helper setting
     helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
+	helper = !gh auth git-credential
 [credential "https://gist.github.com"]
     # reset existing credential helper setting
     helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
+	helper = !gh auth git-credential
