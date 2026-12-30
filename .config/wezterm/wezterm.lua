@@ -57,7 +57,7 @@ config.colors = {
 config.bold_brightens_ansi_colors = true
 config.font_size = 13
 config.font = wt.font_with_fallback({
-	{ family = "UDEV Gothic 35NFLG", weight = "Regular", stretch = "Normal", style = "Normal" },
+	-- { family = "UDEV Gothic 35NFLG", weight = "Regular", stretch = "Normal", style = "Normal" },
 	{ family = "FiraCode Nerd Font", weight = 450, stretch = "Normal", style = "Normal" },
 	{ family = "FiraMono Nerd Font", weight = "Regular", stretch = "Normal", style = "Normal" },
 	"Symbols Nerd Font Mono",
