@@ -7,7 +7,6 @@ define _help
 	echo 'defaults'		"\t" ': Configure for Darwin'
 	echo 'install'		"\t" ': Install plugins and packages'
 	echo ""
-	echo 'brewfile'		"\t" ': Export `Brewfile` with only manually installed formulae and casks'
 	echo 'check'		"\t" ': Check shell config syntax and zshrc.d rules'
 endef
 
@@ -40,10 +39,6 @@ defaults: scripts/defaults.sh
 .PHONY: install
 install: scripts/install.sh
 	sh `pwd`/scripts/install.sh
-
-.PHONY: brewfile
-brewfile: scripts/brewfile.sh
-	sh `pwd`/scripts/brewfile.sh > Brewfile.tmp && mv Brewfile.tmp Brewfile || { rm -f Brewfile.tmp; exit 1; }
 
 # Syntax check, and conf.d must not run compinit/compdef (see zshrc.d/README.md)
 .PHONY: check
