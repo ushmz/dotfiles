@@ -36,6 +36,10 @@ return {
     -- so automatic_enable does not cover it. Its config lives in after/lsp/tsgo.lua
     -- (and vtsls defers to it in after/lsp/vtsls.lua); enable it explicitly.
     vim.lsp.enable("tsgo")
+    -- ruby_lsp/rubocop run through the project's bundle (after/lsp/*.lua), so
+    -- they work without Mason, e.g. inside a Linux devcontainer where
+    -- ensure_installed is empty and automatic_enable would skip them.
+    vim.lsp.enable({ "ruby_lsp" })
 
     -- tsgo/vtsls only search loaded projects for find-references, so warm up
     -- projects (via the local.ts-warmup plugin) when whichever TS server is
