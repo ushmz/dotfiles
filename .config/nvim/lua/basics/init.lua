@@ -59,7 +59,7 @@ o.path:append({ "**" })
 o.wildignore:append({ "*/__pycache__/*", "*.pyc", "*/node_modules/*", "*.DS_Store" })
 o.updatetime = 200
 o.signcolumn = "yes"
-o.colorcolumn = { 100 }
+o.colorcolumn = "100"
 o.lazyredraw = false
 -- o.ttyfast = true
 -- o.ambiwidth = 'double'

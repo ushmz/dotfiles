@@ -39,6 +39,12 @@ export XDG_CACHE_HOME=${HOME}/.cache
 
 <https://github.com/ghostty-org/ghostty>
 
+## karabiner
+
+> A powerful and stable keyboard customizer for macOS.
+
+<https://github.com/pqrs-org/Karabiner-Elements>
+
 ## kitty
 
 > Fast, feature-rich, GPU based terminal emulator

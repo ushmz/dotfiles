@@ -84,6 +84,7 @@ return {
   pin = true,
   commit = "c217f8f369e0886776cda6c94eab839b30a8940d",
   cmd = "Registers",
+  cond = false,
   keys = {
     { '"', mode = { "n", "v" } },
     { "<C-R>", mode = "i" },

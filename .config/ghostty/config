@@ -1,4 +1,4 @@
-command = "/opt/homebrew/bin/zsh -l -c '/opt/homebrew/bin/tmux new -A -s ghostty'"
+# command = "/opt/homebrew/bin/zsh -l -c '/opt/homebrew/bin/tmux new -A -s ghostty'"
 
 font-size = 13
 font-thicken = true

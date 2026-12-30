@@ -48,6 +48,7 @@ keymap({ "n", "x" }, "x", '"_x')
 keymap({ "n", "x" }, "s", '"_s')
 keymap({ "n", "x" }, "gh", "g^")
 keymap({ "n", "x" }, "gl", "g$")
+keymap({ "t" }, "<Esc><Esc>", [[<C-\><C-n>]])
 
 keymap("x", "<leader>q", function()
   local region = vim.fn.getregion(vim.fn.getpos("v"), vim.fn.getpos("."), { type = vim.fn.mode() })

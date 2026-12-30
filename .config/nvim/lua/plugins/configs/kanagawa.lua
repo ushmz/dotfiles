@@ -48,9 +48,11 @@ return {
           theme = "Kanagawa_dragon"
         end
 
-        vim.schedule(function()
-          vim.system({ "kitty", "+kitten", "themes", theme }, { detach = true })
-        end)
+        if vim.fn.executable("kitty") == 1 then
+          vim.schedule(function()
+            vim.system({ "kitty", "+kitten", "themes", theme }, { detach = true })
+          end)
+        end
       end,
     })
     vim.cmd("colorscheme kanagawa")

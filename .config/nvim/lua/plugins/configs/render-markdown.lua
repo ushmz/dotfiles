@@ -10,7 +10,7 @@ return {
   ---@module 'render-markdown'
   ---@type render.md.UserConfig
   opts = {
-    file_types = { "markdown", "octo" },
+    -- file_types = { "markdown", "octo" },
     render_modes = { "n", "c", "t" },
     heading = { enabled = false },
     -- link = { enabled = false },

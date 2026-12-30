@@ -79,6 +79,10 @@ ln -sf "$(pwd)/.config/python/pythonrc.py" "${HOME}/.config/python/pythonrc.py"
 mkdir -p "${HOME}/.config/homebrew"
 ln -sf "$(pwd)/.config/homebrew/trust.json" "${HOME}/.config/homebrew/trust.json"
 
+# colima
+mkdir -p "${HOME}/.config/colima/default"
+ln -sf "$(pwd)/.config/colima/default.yaml" "${HOME}/.config/colima/default/colima.yaml"
+
 # Mac OS specific files
 if [ "$(uname)" = "Darwin" ]; then
 	# vscode

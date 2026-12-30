@@ -76,6 +76,11 @@ M.terraform = function()
   indent(2, true)
 end
 
+M.markdown = function ()
+  indent(2, true)
+  vim.o.wrap = true
+end
+
 return setmetatable(M, {
   __index = function()
     return function()

@@ -45,12 +45,6 @@ Install all tools with homebrew.
 make install
 ```
 
-Export `Brewfile` with only manually installed formulae
-
-```sh
-make brewfile
-```
-
 ### Uninstall
 
 Remove all files and symbolic links.
