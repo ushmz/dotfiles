@@ -1,11 +1,13 @@
 #!/bin/sh
 # Start the devcontainer in the current directory with neovim, ripgrep and the local nvim config
+# neovim is built from the stable release: apt-based features install the
+# distro package, which is far too old for the config (bookworm ships 0.7.2).
 set -eu
 
 dotfiles=$(cd "$(dirname "$0")/.." && pwd -P)
 
 exec devcontainer up \
-	--additional-features='{"ghcr.io/jungaretti/features/ripgrep:1": {}, "ghcr.io/larsnieuwenhuizen/features/neovim:0": {}}' \
+	--additional-features='{"ghcr.io/jungaretti/features/ripgrep:1": {}, "ghcr.io/duduribeiro/devcontainer-features/neovim:1": {"version": "stable"}}' \
 	--mount="type=bind,source=${dotfiles}/.config/nvim,target=/root/.config/nvim" \
 	--workspace-folder . \
 	"$@"
