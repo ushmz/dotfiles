@@ -19,9 +19,6 @@ typeset -U PATH path MANPATH manpath
 # ref. http://zsh.sourceforge.net/Doc/Release/Options.html#index-GLOBALRCS
 # unsetopt GLOBAL_RCS
 
-# If you'd like to trust `/etc` configuration, you have to source following
-# source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
-
 path=(
     # asdf
     "${ASDF_DATA_DIR:-$HOME/.asdf}/shims"(N-/)
@@ -44,6 +41,10 @@ path=(
 
     # Rancher Desktop
     "${HOME}/.rd/bin"(N-/)
+
+    # nix
+    "${HOME}/.nix-profile/bin"(N-/)
+    "/nix/var/nix/profiles/default/bin"(N-/)
 
     # dotfiles commands
     "${DOTFILES}/bin"(N-/)
